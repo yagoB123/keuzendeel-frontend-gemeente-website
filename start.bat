@@ -45,7 +45,7 @@ python -c "import sqlite3,sys; c=sqlite3.connect('instance/opmeer.sqlite3'); sys
 if errorlevel 1 (
     echo.
     echo Er is nog geen CMS-account. Maak er een aan:
-    echo   Gebruikersnaam: kies zelf (bijv. admin)
+    echo   Gebruikersnaam: kies zelf, bijv. admin
     echo   Wachtwoord: minimaal 12 tekens
     echo.
     python backend\app.py create-user admin admin
@@ -63,7 +63,7 @@ echo Server draait op http://127.0.0.1:5000/
 echo CMS-login: http://127.0.0.1:5000/pages/login.html
 echo.
 echo Sluit dit venster om de server te stoppen.
-timeout /t 2 /nobreak >nul
+ping 127.0.0.1 -n 3 >nul
 start "" http://127.0.0.1:5000/
 python backend\app.py
 pause
