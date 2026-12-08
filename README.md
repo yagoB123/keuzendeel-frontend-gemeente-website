@@ -7,9 +7,11 @@ Dit studieprototype combineert een publieke website met een Flask REST API, een 
 - Python 3.10 of hoger
 - Internetverbinding tijdens de eerste installatie van Flask
 
-## Lokaal starten (Windows PowerShell)
+## Lokaal starten (Windows)
 
-Voer de opdrachten uit vanuit de projectmap:
+**Snelste manier:** dubbelklik op `start.bat`. Die maakt automatisch de virtual environment, installeert de packages, initialiseert de database, helpt je een CMS-account aan te maken als er nog geen is, en opent de site in je browser.
+
+Handmatig (PowerShell):
 
 ```powershell
 py -m venv .venv
