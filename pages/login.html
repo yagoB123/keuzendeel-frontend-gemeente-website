@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Inlogomgeving voor medewerkers van Gemeente Opmeer." />
+    <meta name="robots" content="noindex" />
+    <title>Medewerkerlogin - Gemeente Opmeer</title>
+    <link rel="icon" href="../assets/opmeer-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="login-page">
+    <a class="skip-link" href="#login-main">Ga direct naar het inlogformulier</a>
+    <header class="demo-header">
+      <div class="container demo-header-inner">
+        <a class="demo-back" href="../index.html" aria-label="Terug naar de publieke gemeentewebsite">
+          &larr; Terug
+        </a>
+        <span class="demo-badge">PROTOTYPE</span>
+      </div>
+    </header>
+
+    <main id="login-main" class="login-main">
+      <section class="demo-warning" aria-label="Belangrijk">
+        <strong>Prototype, geen officiële gemeentelijke dienst</strong>
+        <p>
+          Dit CMS gebruikt een lokale database. Vul geen echte gegevens van inwoners
+          of een wachtwoord in dat u ergens anders gebruikt.
+        </p>
+      </section>
+
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-brand">
+          <img class="login-logo" src="../assets/opmeer-logo.svg" alt="" />
+          <span>Gemeente Opmeer - CMS</span>
+        </div>
+        <h1 id="login-title">Medewerker inloggen</h1>
+
+        <form id="employee-login-form">
+          <label for="employee-username">Gebruikersnaam</label>
+          <input
+            id="employee-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Gebruikersnaam"
+            required
+          />
+
+          <label for="employee-password">Wachtwoord</label>
+          <input
+            id="employee-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="12"
+            placeholder="Minimaal 12 tekens"
+            required
+          />
+
+          <button class="login-submit" type="submit">Inloggen</button>
+        </form>
+
+        <p id="employee-login-status" class="demo-login-status" aria-live="polite"></p>
+        <a class="login-back" href="../index.html">Terug naar de gemeentewebsite</a>
+      </section>
+
+      <aside class="login-help" aria-label="Inloggen instellen">
+        <strong>Voor het eerst inloggen?</strong>
+        <p>
+          Er is geen standaardaccount. Maak eerst een medewerker aan in de terminal
+          vanuit de projectmap:
+        </p>
+        <p><code>python backend\app.py create-user sitebeheer admin</code></p>
+        <p>
+          Kies een eigen wachtwoord van minimaal 12 tekens. Start daarna de site met
+          <code>python backend\app.py</code> en open
+          <a href="http://127.0.0.1:5000/">http://127.0.0.1:5000/</a>.
+          Live Server werkt hiervoor niet; die start de Flask-backend niet.
+        </p>
+      </aside>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/login.js"></script>
+  </body>
+</html>

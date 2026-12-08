@@ -1,0 +1,30 @@
+Lighthouse-rapport - Gemeente Opmeer
+Datum: 27 november 2026
+
+Geteste pagina
+http://127.0.0.1:5000/index.html
+
+
+Eindscore
+Prestaties: 100
+Toegankelijkheid: 100
+Best practices: 100
+SEO: 100
+
+Uitgevoerde verbetering
+De eerste lokale Lighthouse-meting gaf 96 voor Best practices. De controle liet
+een ontbrekend favicon zien: de browser vroeg /favicon.ico op en kreeg een 404.
+Daarom is het bestaande Opmeer-logo als SVG-favicon gekoppeld op alle zeven
+HTML-pagina's. Daarna is de Lighthouse-meting opnieuw uitgevoerd; alle vier de
+scores voor de homepage waren 100.
+
+Aangepaste bestanden:
+- index.html
+- pages/aanvragen.html
+- pages/cms.html
+- pages/detail.html
+- pages/login.html
+- pages/openingstijden.html
+- pages/search.html
+
+

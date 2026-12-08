@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>CMS - Gemeente Opmeer</title>
+    <link rel="icon" href="../assets/opmeer-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="cms-page">
+    <a class="skip-link" href="#cms-main">Ga direct naar het beheerscherm</a>
+    <header class="cms-header">
+      <div class="container cms-header-inner">
+        <a class="cms-brand" href="../index.html">
+          <img src="../assets/opmeer-logo.svg" alt="Gemeente Opmeer" />
+          <strong>CMS</strong>
+        </a>
+        <div class="cms-user">
+          <span id="cms-current-user"></span>
+          <button id="cms-logout" class="cms-secondary-button" type="button">Uitloggen</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="cms-main" class="cms-main container">
+      <div class="cms-title-row">
+        <div>
+          <p class="section-kicker">BEHEEROMGEVING</p>
+          <h1>Website beheren</h1>
+        </div>
+      </div>
+
+      <nav class="cms-tabs" aria-label="CMS-onderdelen">
+        <button type="button" class="cms-tab is-active" data-cms-panel="content-panel" aria-current="page">Pagina's beheren</button>
+        <button type="button" class="cms-tab" data-cms-panel="submissions-panel">Inwonersinzendingen</button>
+      </nav>
+
+      <section id="content-panel" class="cms-panel" aria-labelledby="cms-content-title">
+        <h2 id="cms-content-title">Nieuws, diensten en projecten</h2>
+        <p>Concepten zijn alleen zichtbaar voor medewerkers. Gepubliceerde pagina's verschijnen op de openbare website.</p>
+        <form id="cms-content-form">
+          <input id="cms-edit-id" type="hidden" />
+          <div class="cms-field-grid">
+            <div class="cms-field">
+              <label for="cms-type">Soort pagina</label>
+              <select id="cms-type">
+                <option value="news">Nieuwsbericht</option>
+                <option value="services">Product of dienst</option>
+                <option value="projects">Project</option>
+                <option value="pages">Bekendmaking, contact- of werken-bijpagina</option>
+              </select>
+            </div>
+            <div class="cms-field">
+              <label for="cms-status">Publicatiestatus</label>
+              <select id="cms-status">
+                <option value="draft">Concept</option>
+                <option value="published">Gepubliceerd</option>
+              </select>
+            </div>
+            <div class="cms-field">
+              <label for="cms-date">Publicatiedatum</label>
+              <input id="cms-date" type="date" required />
+            </div>
+          </div>
+          <div class="cms-field-grid">
+            <div class="cms-field">
+              <label for="cms-title">Titel</label>
+              <input id="cms-title" required maxlength="120" />
+            </div>
+            <div class="cms-field">
+              <label for="cms-slug">Paginanaam (optioneel)</label>
+              <input id="cms-slug" maxlength="120" placeholder="Wordt uit de titel afgeleid" />
+            </div>
+          </div>
+          <div class="cms-field-grid">
+            <div class="cms-field">
+              <label for="cms-category">Thema</label>
+              <input id="cms-category" maxlength="80" />
+            </div>
+            <div class="cms-field">
+              <label for="cms-target-group">Doelgroep</label>
+              <input id="cms-target-group" maxlength="100" placeholder="Bijvoorbeeld inwoners of ondernemers" />
+            </div>
+          </div>
+          <div class="cms-field">
+            <label for="cms-summary">Korte omschrijving</label>
+            <textarea id="cms-summary" required maxlength="500" rows="3"></textarea>
+          </div>
+          <div class="cms-field">
+            <label for="cms-body">Volledige inhoud</label>
+            <textarea id="cms-body" maxlength="10000" rows="6"></textarea>
+          </div>
+          <div class="cms-field-grid">
+            <div class="cms-field">
+              <label for="cms-keywords">Zoektermen</label>
+              <input id="cms-keywords" maxlength="500" />
+            </div>
+            <div class="cms-field">
+              <label for="cms-image">Afbeelding (lokaal pad)</label>
+              <input id="cms-image" maxlength="500" placeholder="/assets/voorbeeld.jpg" />
+            </div>
+            <div class="cms-field">
+              <label for="cms-image-file">Afbeelding uploaden (JPG, PNG, GIF of WebP; max. 2 MB)</label>
+              <input id="cms-image-file" type="file" accept="image/jpeg,image/png,image/gif,image/webp" />
+              <span id="cms-image-status" class="field-help" aria-live="polite"></span>
+            </div>
+          </div>
+          <p id="cms-status-message" class="cms-status-message" aria-live="polite"></p>
+          <button class="cms-primary-button" type="submit">Pagina opslaan</button>
+          <button id="cms-cancel-edit" class="cms-secondary-button" type="button" hidden>Wijzigen annuleren</button>
+        </form>
+
+        <div class="cms-list-heading">
+          <h3>Inhoud</h3>
+          <label for="cms-list-filter">Toon</label>
+          <select id="cms-list-filter">
+            <option value="news">Nieuws</option>
+            <option value="services">Producten en diensten</option>
+            <option value="projects">Projecten</option>
+            <option value="pages">Overige pagina's</option>
+          </select>
+        </div>
+        <div id="cms-content-list" class="cms-news-list"></div>
+      </section>
+
+      <section id="submissions-panel" class="cms-panel" aria-labelledby="cms-submission-title" hidden>
+        <h2 id="cms-submission-title">Meldingen en afspraakaanvragen</h2>
+        <p>Deze inzendingen bevatten persoonsgegevens. Gebruik voor de demonstratie geen echte inwonersgegevens.</p>
+        <p id="cms-submission-status" class="cms-status-message" aria-live="polite"></p>
+        <div id="cms-submissions-list" class="cms-news-list"></div>
+      </section>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/cms.js"></script>
+  </body>
+</html>

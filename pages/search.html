@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Zoeken in de fictieve gemeentewesite." />
+    <title>Zoekresultaten - Gemeente Opmeer</title>
+    <link rel="icon" href="../assets/opmeer-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#search-results-main">Ga direct naar zoekresultaten</a>
+    <header class="site-header">
+      <div class="utility-bar">
+        <div class="container utility-inner">
+          <span>Gemeente Opmeer</span>
+          <nav aria-label="Bruikbare links">
+            <a href="../index.html#contact">Contact</a>
+            <a href="openingstijden.html">Openingstijden</a>
+          </nav>
+        </div>
+      </div>
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Naar de hoofdpagina">
+          <span class="brand-mark">
+            <img src="../assets/opmeer-logo.svg" alt="" />
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <main id="search-results-main" class="search-results-main">
+      <div class="container">
+        <a class="detail-back" href="../index.html">&larr; Terug naar de website</a>
+        <h1 id="search-results-title">Zoekresultaten</h1>
+
+        <form id="page-search-form" class="page-search" role="search">
+          <label class="sr-only" for="page-search-input">Zoek op de website</label>
+          <input id="page-search-input" type="search" autocomplete="off" />
+          <button type="submit" aria-label="Zoeken">Zoeken</button>
+        </form>
+
+        <p id="result-summary" class="result-summary" aria-live="polite"></p>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Dit is een fictieve demonstratiewebsite.</p>
+      </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/search.js"></script>
+  </body>
+</html>

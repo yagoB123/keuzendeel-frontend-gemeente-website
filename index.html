@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gemeente Opmeer - informatie over producten, diensten, meldingen en nieuws."
+    />
+    <title>Gemeente Opmeer</title>
+    <link rel="icon" href="assets/opmeer-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ga direct naar inhoud</a>
+    <div class="accessibility-bar" aria-label="Weergave-opties">
+      <div class="container">
+        <button type="button" data-text-size="large" aria-pressed="false">AA Tekst vergroten</button>
+        <button type="button" data-high-contrast="true" aria-pressed="false">Contrast verhogen</button>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="utility-bar">
+        <div class="container utility-inner">
+          <span>Gemeente Opmeer</span>
+          <nav aria-label="Bruikbare links">
+            <a href="#contact">Contact</a>
+            <a href="pages/openingstijden.html">Openingstijden</a>
+            <a href="pages/login.html">Medewerkerlogin</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Gemeente Opmeer, naar home">
+          <span class="brand-mark">
+            <img src="assets/opmeer-logo.svg" alt="" />
+          </span>
+        </a>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <nav id="main-navigation" class="main-navigation" aria-label="Hoofdnavigatie">
+          <a href="#producten">Direct regelen</a>
+          <a href="#actueel">Nieuws</a>
+          <a href="#projecten">Projecten</a>
+          <a href="pages/aanvragen.html">Melding doen</a>
+          <a href="#gemeente">De gemeente</a>
+          <button class="header-search" type="button" aria-label="Zoeken openen">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="M15.5 15.5L21 21"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-photo" aria-hidden="true">
+          <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+            <rect width="1200" height="520" fill="#9db7a3" />
+            <path d="M0 370C220 310 390 330 570 390c230 76 420 38 630-35v165H0z" fill="#c3cfac" />
+            <path d="M0 420c250-70 430-42 610 15 225 70 390 30 590-22v107H0z" fill="#789789" />
+            <g fill="#f7f3e7">
+              <rect x="180" y="238" width="220" height="150" />
+              <rect x="430" y="270" width="180" height="118" />
+              <rect x="820" y="220" width="250" height="168" />
+            </g>
+            <g fill="#d6b66f">
+              <rect x="220" y="275" width="48" height="113" />
+              <rect x="320" y="275" width="48" height="113" />
+              <rect x="860" y="260" width="58" height="128" />
+              <rect x="966" y="260" width="58" height="128" />
+            </g>
+            <g fill="#6b846b">
+              <circle cx="150" cy="355" r="55" />
+              <circle cx="660" cy="330" r="65" />
+              <circle cx="760" cy="345" r="42" />
+              <circle cx="1120" cy="340" r="70" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="container hero-content">
+          <div class="search-panel">
+            <h1 id="hero-title">Waarmee kunnen we u helpen?</h1>
+            <form id="search-form" role="search">
+              <label class="sr-only" for="site-search">Zoeken op de website</label>
+              <input
+                id="site-search"
+                name="query"
+                type="search"
+                placeholder="Zoek bijvoorbeeld 'paspoort'"
+                autocomplete="off"
+              />
+              <button type="submit" aria-label="Zoeken">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="M15.5 15.5L21 21"></path>
+                </svg>
+              </button>
+            </form>
+            <p id="search-status" class="search-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="producten" class="quick-section" aria-labelledby="quick-title">
+        <div class="container">
+          <h2 id="quick-title">Veel gezocht</h2>
+          <div class="service-filters">
+            <label for="service-category-filter">Thema</label>
+            <select id="service-category-filter">
+              <option value="">Alle thema's</option>
+            </select>
+            <label for="service-group-filter">Doelgroep</label>
+            <select id="service-group-filter">
+              <option value="">Alle doelgroepen</option>
+            </select>
+          </div>
+          <div id="services-grid" class="quick-grid" aria-live="polite">
+            <p>Producten en diensten worden geladen...</p>
+          </div>
+          <p><a class="detail-action" href="pages/aanvragen.html">Melding doen of afspraak aanvragen</a></p>
+        </div>
+      </section>
+
+      <section id="actueel" class="news-section" aria-labelledby="news-title">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <p class="section-kicker">UIT DE GEMEENTE</p>
+              <h2 id="news-title">Actueel</h2>
+            </div>
+            <a class="text-link" href="pages/search.html?q=nieuws">Alle nieuwsberichten <span aria-hidden="true">›</span></a>
+          </div>
+          <div id="news-grid" class="news-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="projecten" class="projects-section" aria-labelledby="projects-title">
+        <div class="container">
+          <p class="section-kicker">IN OPMEER</p>
+          <h2 id="projects-title">Projecten</h2>
+          <div id="projects-grid" class="feature-grid project-grid" aria-live="polite">
+            <p>Projecten worden geladen...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="werken-bij" class="topics-section" aria-labelledby="pages-title">
+        <div class="container">
+          <p class="section-kicker">MEER WETEN</p>
+          <h2 id="pages-title">Publicaties en werken bij</h2>
+          <div id="pages-grid" class="feature-grid project-grid" aria-live="polite">
+            <p>Pagina's worden geladen...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="gemeente" class="topics-section" aria-labelledby="topics-title">
+        <div class="container">
+          <p class="section-kicker">ONDERWERPEN</p>
+          <h2 id="topics-title">Meer informatie</h2>
+          <div class="topic-grid feature-grid">
+            <a             href="pages/detail.html?slug=wonen-in-opmeer">
+              <strong>Wonen in Opmeer</strong>
+              <span>Lees alles over woningbouwplannen en wonen in onze gemeente.</span>
+              <em>Meer informatie ›</em>
+            </a>
+            <a             href="pages/detail.html?slug=duurzaam-opmeer">
+              <strong>Duurzaam Opmeer</strong>
+              <span>Informatie over energietransitie, groen wonen en verduurzaming.</span>
+              <em>Meer informatie ›</em>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2>Gemeente Opmeer</h2>
+          <address>
+            Klaproos 1<br />
+            1716 VS Opmeer
+          </address>
+        </div>
+        <div id="openingstijden">
+          <h2>Openingstijden</h2>
+          <p><a href="pages/openingstijden.html">Openingstijden gemeentehuis bekijken</a></p>
+        </div>
+        <div>
+          <h2>Bereikbaar</h2>
+          <p><a href="pages/detail.html?slug=contact-opmeer">Bekijk de contactgegevens</a><br /><a href="tel:0226363333">0226 - 363 333</a><br /><a href="mailto:gemeente@opmeer.nl">gemeente@opmeer.nl</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

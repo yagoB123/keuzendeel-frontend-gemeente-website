@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dien een voorbeeldmelding in of vraag een afspraak aan." />
+    <title>Melding of afspraak aanvragen - Gemeente Opmeer</title>
+    <link rel="icon" href="../assets/opmeer-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="login-page">
+    <a class="skip-link" href="#request-main">Ga direct naar het formulier</a>
+    <header class="demo-header">
+      <div class="container demo-header-inner">
+        <a class="brand" href="../index.html" aria-label="Terug naar de website">
+          <span class="brand-mark"><img src="../assets/opmeer-logo.svg" alt="" /></span>
+        </a>
+        <span class="demo-badge">PROTOTYPE</span>
+      </div>
+    </header>
+    <main id="request-main" class="cms-main container">
+      <a class="detail-back" href="../index.html">&larr; Terug naar de website</a>
+      <section class="cms-panel request-panel" aria-labelledby="request-title">
+        <p class="section-kicker">DIGITAAL LOKET</p>
+        <h1 id="request-title">Melding doen of afspraak aanvragen</h1>
+        <p>Dit is een studieprototype, geen officiële gemeentelijke dienst. Gebruik alleen verzonnen testgegevens.</p>
+        <p>Inzendingen worden lokaal opgeslagen voor de CMS-demonstratie en automatisch na 30 dagen verwijderd. Er wordt geen e-mail verstuurd.</p>
+        <form id="citizen-request-form">
+          <div class="cms-field">
+            <label for="request-type">Wat wilt u doen?</label>
+            <select id="request-type" required>
+              <option value="report">Melding openbare ruimte</option>
+              <option value="appointment">Afspraak aanvragen</option>
+            </select>
+          </div>
+          <div class="cms-field">
+            <label for="request-name">Naam (gebruik voor de demo een verzonnen naam)</label>
+            <input id="request-name" autocomplete="name" required maxlength="100" />
+          </div>
+          <div class="cms-field-grid">
+            <div class="cms-field">
+              <label for="request-email">E-mailadres</label>
+              <input id="request-email" type="email" autocomplete="email" required maxlength="254" />
+            </div>
+            <div class="cms-field">
+              <label for="request-phone">Telefoonnummer (optioneel)</label>
+              <input id="request-phone" type="tel" autocomplete="tel" maxlength="30" />
+            </div>
+          </div>
+          <div id="request-location-field" class="cms-field">
+            <label for="request-location">Locatie van de melding</label>
+            <input id="request-location" autocomplete="street-address" maxlength="160" />
+          </div>
+          <div id="request-date-field" class="cms-field" hidden>
+            <label for="request-date">Gewenste afspraakdatum</label>
+            <input id="request-date" type="date" />
+          </div>
+          <div class="cms-field">
+            <label for="request-message">Toelichting</label>
+            <textarea id="request-message" required minlength="10" maxlength="2000" rows="5"></textarea>
+          </div>
+          <div class="cms-field">
+            <label class="privacy-consent">
+              <input id="request-consent" type="checkbox" required />
+              Ik begrijp dat dit een prototype is en gebruik geen echte persoonsgegevens.
+            </label>
+          </div>
+          <p id="request-status" class="cms-status-message" aria-live="polite"></p>
+          <button class="cms-primary-button" type="submit">Verzenden</button>
+        </form>
+      </section>
+    </main>
+    <script src="../js/api.js"></script>
+    <script src="../js/aanvragen.js"></script>
+  </body>
+</html>
